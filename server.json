@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.firedrill-tools/firedrill",
   "title": "Firedrill",
-  "description": "Plan, run and inspect AI-agent drills with synthetic users, hosted tools and cloud worlds.",
+  "description": "Simulation platform for AI agents. Run your agent in a world of simulated apps, data and people.",
   "websiteUrl": "https://firedrill.run/agents",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "remotes": [
     {
       "type": "streamable-http",
