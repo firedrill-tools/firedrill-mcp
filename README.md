@@ -1,7 +1,9 @@
 # Firedrill operator MCP
 
-Operate Firedrill from a coding agent: discover schemas, prepare simulations,
-inspect retained evidence, compare runs and manage authorized synthetic Tools.
+Firedrill is a simulation platform for AI agents. This remote MCP server lets a
+coding agent operate Firedrill: describe the AI agent you are building, build a
+world of simulated apps, data and people, run it, and read what your agent did,
+what went wrong and why.
 This is the **operator → Firedrill** connection on the human's behalf. It does
 not sign in to the coding-agent provider or the application being simulated.
 
@@ -51,14 +53,13 @@ tokens into chat or repository configuration. Account creation, email verificati
 invitations and host trust remain explicit human steps when required; never
 bypass them with another identity or replacement organization.
 
-The MCP server cannot read your files or start processes. A drill against a
+The MCP server cannot read your files or start processes. A simulation of a
 local target, meaning your agent running on your machine, runs through the
 Firedrill CLI (`npm install --global firedrill-run`, then `firedrill init`).
-Firedrill stores worlds and reports in the cloud and hosts synthetic tools.
+Firedrill keeps worlds, simulated apps and reports in the cloud.
 CLI sign-in is separate from the MCP host's OAuth session. Select the same
 workspace when you use both, and run `firedrill status` to check the CLI.
-Do not transfer credentials between these clients. Managed CI execution is not
-available in this release.
+Do not transfer credentials between these clients.
 
 ## Agent registration
 
@@ -86,8 +87,8 @@ connection and the CLI's device sign-in. Never copy credentials between them.
    workspace's required authorization. Preserve its original request identity.
 4. Use `firedrill_create_campaign` for the selected scenarios, repetitions and
    concurrency. The local Firedrill CLI companion runs the actual customer
-   agent. MCP cannot launch a process on the laptop. Worlds and results stay
-   cloud-owned.
+   agent. MCP cannot launch a process on the laptop. Worlds and results are
+   kept in Firedrill.
 5. Read progress and results with `firedrill_report`. Use `firedrill_discover`
    to find detailed conversation, score, action, state and evidence operations,
    read their exact schemas, then call them through `firedrill_operation`.
@@ -102,8 +103,8 @@ Additional operations are available through discovery, not legacy quickstart
 aliases or a second local MCP server.
 
 Mutations require saved idempotency keys. After an uncertain reply, reconcile
-the same action/key; never repeat a target merely to recover its evidence.
-Synthetic Tool grants are separate, short-lived target credentials. Never copy
+the same action/key; never repeat a target merely to recover its results.
+Simulated app grants are separate, short-lived target credentials. Never copy
 operator tokens into target input or model context. Native/ordinary command
 execution is not a sandbox, and Tool rewind does not reset the external app.
 
